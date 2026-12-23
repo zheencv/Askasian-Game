@@ -135,11 +135,7 @@ let voiceOn=true;
 const VOICE={'Kisah':[.9,.95,62],'Cael':[1.55,1.05,76],'Ibu':[1.2,.85,69],'Aelthyria':[1.35,1,74],'Pak Borin':[.55,.9,45],'Pak Tua':[.65,.8,48],'Bu Sari':[1.1,1.05,66],'Bu Mira':[1,1.05,64],'Daro':[.85,1.12,55],'Penjaga':[.6,1,47],'Garrick':[.5,.9,43],'???':[.1,.65,36],'Hollowborn':[.1,.7,34]};
 let babble=[];
 const hush=()=>{babble.forEach(clearTimeout);babble=[];try{speechSynthesis.cancel()}catch(e){}};
-function speak(text,who){hush();if(!voiceOn)return;const v=VOICE[who]||[1,1,60],clean=text.replace(/[()"]/g,'').replace(/…/g,', ').replace(/^[\s,]+/,'');
-let id=null;try{id=speechSynthesis.getVoices().find(x=>/^(id|in)([-_]|$)/i.test(x.lang))}catch(e){}
-if(id&&clean){const u=new SpeechSynthesisUtterance(clean);u.voice=id;u.lang=id.lang;u.pitch=v[0];u.rate=v[1];speechSynthesis.speak(u);return}
-if(ac&&ac.state=='running'){const k=Math.min(14,Math.ceil(clean.length/5));for(let i=0;i<k;i++)babble.push(setTimeout(()=>tone(v[2]+[0,2,-1,3,1][i%5],ac.currentTime,.065,'triangle',.11),i*75/v[1]))}}
-try{speechSynthesis.getVoices()}catch(e){}
+function speak(){hush()} // dialog hanya teks berjalan, tanpa suara
 const sfx=(n,type='square')=>{if(ac&&voiceOn){tone(n,ac.currentTime,.15,type,.09);tone(n+7,ac.currentTime+.06,.15,type,.06)}};
 $('vo').onclick=()=>{voiceOn=!voiceOn;$('vo').textContent='Suara: '+(voiceOn?'nyala':'mati');if(!voiceOn)hush()};
 $('snd').onclick=()=>{musicOn=!musicOn;$('snd').textContent='Musik: '+(musicOn?'nyala':'mati');if(ac)ac.resume()};
